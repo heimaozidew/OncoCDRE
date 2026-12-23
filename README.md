@@ -192,17 +192,3 @@ All source clinical narratives in OncoCDRE are derived from the publicly availab
 - M. A. Nievas Offidani and C. A. Delrieux, *"Dataset of clinical cases, images, image labels and captions from open access case reports from PubMed Central (1990–2023)"*, *Data in Brief*, vol. 52, 110008, 2024.
 
 Users should comply with the respective open-access Creative Commons licenses of the underlying PubMed Central articles.
-
----
-
-## Citation
-
-If you find OncoCDRE useful in your research, please cite our paper:
-
-```bibtex
-@article{wei2026oncocdre,
-  title   = {OncoCDRE: A Benchmark for Cross-Document Relation Extraction along Oncology Patient Timelines},
-  author  = {Wei, Fuyuan and Yang, Zhixue and Gao, Jie and Yang, Wenzhong and Jia, Liruizhi and Sun, Jie},
-  year    = {2026}
-}
-```
