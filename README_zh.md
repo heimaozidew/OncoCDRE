@@ -160,16 +160,3 @@ OncoCDRE 的全部原始临床病例文本均整理自公开开放获取的 **Mu
 
 使用本数据集时请遵守对应 PubMed Central 开放获取论文的知识共享许可协议（Creative Commons License）。
 
----
-
-## 引用格式
-
-如果本数据集或基准代码对您的研究有帮助，欢迎引用我们的论文：
-
-```bibtex
-@article{wei2026oncocdre,
-  title   = {OncoCDRE: A Benchmark for Cross-Document Relation Extraction along Oncology Patient Timelines},
-  author  = {Wei, Fuyuan and Yang, Zhixue and Gao, Jie and Yang, Wenzhong and Jia, Liruizhi and Sun, Jie},
-  year    = {2026}
-}
-```
