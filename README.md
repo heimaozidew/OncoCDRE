@@ -43,11 +43,7 @@ OncoCDRE/
 ├── README_zh.md
 ├── .gitignore
 ├── data/
-│   └── oncocdre_crossdoc/
-│       ├── train/                  # 1,986 JSON case files
-│       ├── dev/                    # 251 JSON case files
-│       ├── test/                   # 256 JSON case files
-│       └── splits/                 # train.txt, dev.txt, test.txt
+│   └── oncocdre_crossdoc.zip       # Compressed dataset (extracts to train/dev/test/splits: 2,493 cases)
 ├── oncocdre_bench/                 # Core benchmark toolkit & modular pipeline
 │   ├── config.py                   # Schema definitions and normalization rules
 │   ├── loader.py                   # Dataset loader
@@ -156,35 +152,6 @@ python -m oncocdre_bench.stage_b_ner_span \
   --seed 66
 ```
 
----
-
-## Benchmark Results (Test Set, Mean ± Std over 5 Seeds)
-
-### Gold-Entity Within-Document RE
-| Baseline | Micro $F_1$ | Macro $F_1$ |
-|---|---:|---:|
-| DocuNet | 64.49 ± 0.35 | 56.33 ± 0.53 |
-| ATLOP | 61.57 ± 0.52 | 52.99 ± 0.81 |
-| ATGL | 61.07 ± 0.40 | 52.92 ± 0.53 |
-| DATTF | 61.06 ± 0.51 | 53.74 ± 0.99 |
-| AMTL | 58.21 ± 0.80 | 50.11 ± 1.02 |
-
-### Gold-Entity Cross-Document RE
-| Method | Representation | Micro $F_1$ | Macro $F_1$ |
-|---|---|---:|---:|
-| Text pairs (CodRED-style) | Text pairs | 34.20 ± 0.50 | 36.14 ± 0.94 |
-| Patient timeline graph (R-GCN) | Graph | 31.80 ± 1.38 | 33.85 ± 1.64 |
-| Patient timeline graph (baseline) | Graph | 30.54 ± 1.60 | 32.09 ± 2.07 |
-| Longformer | Long text | 17.30 ± 1.49 | 15.02 ± 1.15 |
-| Naive concatenation | Concatenation | 14.57 ± 4.81 | 12.48 ± 5.95 |
-
-### End-to-End Relation Extraction (Micro $F_1$)
-| Method | Paradigm | All (17) | Within (9) | Across (8) |
-|---|---|---:|---:|---:|
-| Span-based NER + ATLOP + Heuristic Linking + R-GCN | Pipeline | 26.75 ± 0.16 | 28.99 ± 0.18 | 11.92 ± 0.58 |
-| Doc-SPN | Joint | 18.17 ± 0.57 | 20.57 ± 0.67 | 2.52 ± 0.52 |
-
----
 
 ## Data Source & Attribution
 
@@ -192,3 +159,5 @@ All source clinical narratives in OncoCDRE are derived from the publicly availab
 - M. A. Nievas Offidani and C. A. Delrieux, *"Dataset of clinical cases, images, image labels and captions from open access case reports from PubMed Central (1990–2023)"*, *Data in Brief*, vol. 52, 110008, 2024.
 
 Users should comply with the respective open-access Creative Commons licenses of the underlying PubMed Central articles.
+
+---
