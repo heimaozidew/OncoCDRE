@@ -43,11 +43,7 @@ OncoCDRE/
 ├── README_zh.md
 ├── .gitignore
 ├── data/
-│   └── oncocdre_crossdoc/
-│       ├── train/                  # 1,986 个训练集病例 JSON
-│       ├── dev/                    # 251 个验证集病例 JSON
-│       ├── test/                   # 256 个测试集病例 JSON
-│       └── splits/                 # train.txt, dev.txt, test.txt 划分清单
+│   └── oncocdre_crossdoc.zip       # 数据集压缩包（解压后为 train/dev/test/splits，共 2,493 例）
 ├── oncocdre_bench/                 # 核心基准评测框架与模块化主管道
 │   ├── config.py                   # 标注体系定义与文本归一化规则
 │   ├── loader.py                   # 数据集加载器
@@ -156,35 +152,6 @@ python -m oncocdre_bench.stage_b_ner_span \
   --seed 66
 ```
 
----
-
-## 主要实验结果（测试集，5 组随机种子均值 ± 标准差）
-
-### 文档内关系抽取（Gold 实体）
-| 基线方法 | Micro $F_1$ | Macro $F_1$ |
-|---|---:|---:|
-| DocuNet | 64.49 ± 0.35 | 56.33 ± 0.53 |
-| ATLOP | 61.57 ± 0.52 | 52.99 ± 0.81 |
-| ATGL | 61.07 ± 0.40 | 52.92 ± 0.53 |
-| DATTF | 61.06 ± 0.51 | 53.74 ± 0.99 |
-| AMTL | 58.21 ± 0.80 | 50.11 ± 1.02 |
-
-### 跨文档关系抽取（Gold 实体与对象链接）
-| 方法 | 建模表示 | Micro $F_1$ | Macro $F_1$ |
-|---|---|---:|---:|
-| Text pairs (CodRED-style) | 文本对 | 34.20 ± 0.50 | 36.14 ± 0.94 |
-| Patient timeline graph (R-GCN) | 图表示 | 31.80 ± 1.38 | 33.85 ± 1.64 |
-| Patient timeline graph (baseline) | 图表示 | 30.54 ± 1.60 | 32.09 ± 2.07 |
-| Longformer | 长文本 | 17.30 ± 1.49 | 15.02 ± 1.15 |
-| Naive concatenation | 朴素拼接 | 14.57 ± 4.81 | 12.48 ± 5.95 |
-
-### 端到端关系抽取（Micro $F_1$）
-| 方法 | 范式 | All (17) | Within (9) | Across (8) |
-|---|---|---:|---:|---:|
-| Span-based NER + ATLOP + Heuristic Linking + R-GCN | 模块化管道 | 26.75 ± 0.16 | 28.99 ± 0.18 | 11.92 ± 0.58 |
-| Doc-SPN | 联合端到端 | 18.17 ± 0.57 | 20.57 ± 0.67 | 2.52 ± 0.52 |
-
----
 
 ## 数据来源与使用说明
 
